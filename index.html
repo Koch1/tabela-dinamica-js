@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="MHKoch, matheushkoch@gmail.com">
+    <title>Lista de tickets</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="caixa">
+        <h1>Lista de tickets</h1>
+
+        <div class="controles">
+            <label>
+                Itens por página
+                <select id="itensPorPagina">
+                    <option value="10">10</option>
+                    <option value="25" selected>25</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+            </label>
+            <label>
+                Buscar
+                <input type="search" id="busca" placeholder="Cliente, protocolo, problema...">
+            </label>
+        </div>
+
+        <div id="mensagem" class="mensagem" role="alert" hidden></div>
+
+        <div class="tabela-rolagem">
+            <table>
+                <thead><tr id="cabecalho"></tr></thead>
+                <tbody id="corpo"></tbody>
+            </table>
+        </div>
+
+        <footer class="rodape">
+            <div id="resumo" aria-live="polite"></div>
+            <nav id="paginacao" class="paginacao" aria-label="Paginação"></nav>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

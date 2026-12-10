@@ -1,0 +1,182 @@
+/* Desenvolvedor: MHKoch <matheushkoch@gmail.com> */
+
+:root {
+    --fundo: #ecf0f5;
+    --borda: #ddd;
+    --texto: #333;
+    --suave: #666;
+    --destaque: #2b6f9e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: var(--fundo);
+    color: var(--texto);
+    font: 14px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.caixa {
+    padding: 15px;
+    background: #fff;
+    border-top: 3px solid var(--destaque);
+    border-radius: 3px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, .1);
+}
+
+h1 { margin: 0 0 15px; font-size: 18px; font-weight: 500; }
+
+/* Controles */
+.controles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.controles label { display: flex; align-items: center; gap: 8px; }
+
+.controles select,
+.controles input {
+    min-width: 0;
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+
+.controles input { width: 260px; }
+
+/* Tabela */
+.tabela-rolagem { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; }
+
+th, td {
+    padding: 8px;
+    border: 1px solid var(--borda);
+    text-align: left;
+    white-space: nowrap;
+}
+
+th { padding: 0; border-bottom-width: 2px; }
+
+tbody tr:nth-child(odd) { background: #f9f9f9; }
+tbody tr:hover { background: #eef5fa; }
+
+.ordenar {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 8px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.ordenar:hover { background: #f4f4f4; }
+
+/* A seta segue o aria-sort, que o script atualiza */
+.ordenar::after { content: "▲"; visibility: hidden; }
+th[aria-sort="ascending"] .ordenar::after { visibility: visible; }
+th[aria-sort="descending"] .ordenar::after { content: "▼"; visibility: visible; }
+
+.aviso { padding: 25px; color: var(--suave); text-align: center; white-space: normal; }
+
+/* Etiquetas */
+.etiqueta {
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: #e4e7ea;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.etiqueta-conectado { background: #d5f0df; color: #17613a; }
+.etiqueta-desconectado { background: #fadcd9; color: #8f2419; }
+
+/* Ações de cada linha */
+.titulo-acoes { padding: 8px; }
+
+.acoes button {
+    padding: 3px 8px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.acoes button + button { margin-left: 5px; }
+.acoes button:hover { background: #eee; }
+tr[aria-busy="true"] { opacity: .5; }
+
+/* Com rolagem horizontal, os botões continuam visíveis */
+@media (min-width: 601px) {
+    .titulo-acoes, .acoes {
+        position: sticky;
+        right: 0;
+        background: #fff;
+        box-shadow: -1px 0 var(--borda);
+    }
+}
+
+/* Destaca por um instante a célula que mudou */
+.alterada { animation: destaque 1.5s; }
+@keyframes destaque { from { background: #ffe58a; } }
+
+.mensagem {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 3px;
+    background: #fadcd9;
+    color: #8f2419;
+}
+
+/* Rodapé */
+.rodape {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.paginacao { display: flex; }
+
+.paginacao button {
+    min-width: 36px;
+    margin-left: -1px;
+    padding: 6px 12px;
+    border: 1px solid var(--borda);
+    background: #fff;
+    color: var(--destaque);
+    font: inherit;
+    cursor: pointer;
+}
+
+.paginacao button:hover:enabled { background: #eee; }
+.paginacao button:disabled { color: #999; cursor: not-allowed; }
+
+.paginacao button[aria-current="page"] {
+    border-color: var(--destaque);
+    background: var(--destaque);
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    body { padding: 8px; }
+    .controles label:last-child, .controles input { flex: 1; }
+}
