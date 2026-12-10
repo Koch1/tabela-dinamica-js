@@ -6,6 +6,8 @@
 
 Exemplo de uma lista de tickets com busca, ordenação, paginação e botões para alterar ou fechar cada ticket. Não usa jQuery, DataTables nem outra biblioteca, e todos os dados são fictícios.
 
+![Lista de tickets com busca, colunas ordenáveis, botões de ação e paginação](screenshot.png)
+
 O navegador nunca baixa a lista inteira. Ele pede ao servidor uma página por vez, então a tela continua leve mesmo com muitos registros.
 
 > **Não é obrigatório usar PHP.** Ele aparece aqui só como exemplo de servidor. Você pode usar Python, Node.js, Java, C#, Go ou outra linguagem. Veja [Usar outra linguagem](#usar-outra-linguagem).
@@ -61,6 +63,7 @@ Depois acesse <http://localhost:8000>. Abrir o `index.html` com dois cliques nã
 | Arquivo | O que faz |
 |---|---|
 | `index.html` | Estrutura da página: campo de busca, tabela vazia e rodapé |
+| `screenshot.png` | Imagem usada neste README |
 | `style.css` | Cores, espaçamentos e adaptação para celular |
 | `script.js` | Envia os pedidos ao servidor e desenha a tabela com a resposta |
 | `listagem.php` | Recebe os parâmetros da tela, consulta os dados e responde em JSON somente com os tickets da página atual |
